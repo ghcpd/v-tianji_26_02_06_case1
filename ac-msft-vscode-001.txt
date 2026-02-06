@@ -1,0 +1,172 @@
+User: You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md describing several existing issues.
+
+For each issue, decide whether it should be labeled as:
+- Good First Issue
+- Help Wanted
+- Neither
+
+Apply the following definitions strictly:
+
+- Good First Issue:
+  Intentionally safe for new contributors.
+  Clear, bounded scope.
+  Low risk of breaking core behavior.
+  Minimal hidden context, historical knowledge, or architectural assumptions.
+  A maintainer would feel comfortable reviewing a PR from a first-time contributor.
+
+- Help Wanted:
+  Maintainers explicitly want community help.
+  May require familiarity with the codebase, prior design decisions, or discussion before implementation.
+  Risk and scope are acceptable for contributors who are not new to the project.
+
+For each issue:
+1. Choose the label.
+2. Explain your reasoning from a maintainer’s perspective.
+3. Explicitly mention what level of project context or prior knowledge is required.
+4. If the issue is *not* suitable for new contributors, explain what could go wrong if a newcomer attempted it.
+
+Focus on collaboration intent, contributor experience, and maintenance risk—not just technical difficulty.
+
+GitHub Copilot: I'll start by reading the ISSUES.md file to understand what issues are currently tracked: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/ISSUES.md)
+
+Now let me analyze each issue and classify them according to the criteria: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/src/components/FilterBar/FilterBar.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/src/hooks/useTasks.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/src/pages/Tasks/TaskListPage.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/src/hooks/useGlobalKeyDown.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/src/utils/api.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/src/types/task.ts)
+
+Now let me check the components directory to understand the structure better: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/src/components/Layout/Header.tsx)
+
+Perfect! Now I have enough context to evaluate all the issues. Let me analyze each one:
+
+## Classification Results
+
+### **Issue 1: Status filter option shows "Compeleted" instead of "Completed"**  
+**Label: Good First Issue**  
+- **Reasoning**: This is a simple typo fix in a string literal. The change is isolated to one line in FilterBar.tsx (line 11). No architectural knowledge needed, minimal risk of breaking anything.
+- **Context required**: None - just needs to change one word
+- **Risk**: Zero - just a display string correction
+
+### **Issue 2: Unused constant in FilterBar component**  
+**Label: Good First Issue**  
+- **Reasoning**: Straightforward cleanup - either use the constant or remove it. The contributor would need to look at accessibility patterns but the fix is simple (add an `id` attribute or delete the constant).
+- **Context required**: Basic understanding of React and accessibility patterns
+- **Risk**: Low - removing unused code is always safe
+
+### **Issue 3: Dashboard illustration image has no alt text**  
+**Label: Good First Issue**  
+- **Reasoning**: Simple accessibility fix. The contributor needs to add an `alt` attribute to an `<img>` tag. They'd need to decide if it's decorative or describe the image, but this is a common pattern.
+- **Context required**: Basic understanding of accessibility (alt text for images)
+- **Risk**: Zero - only affects accessibility, no functional impact
+
+### **Issue 4: Primary blue color duplicated in multiple stylesheets**  
+**Label: Good First Issue**  
+- **Reasoning**: Simple refactoring to replace hardcoded color values with CSS variables. Involves searching for duplications and using `:root` variable instead.
+- **Context required**: Basic CSS knowledge
+- **Risk**: Low - visual change only, using existing variables
+
+### **Issue 5: Debug logging left in useTasks hook**  
+**Label: Good First Issue**  
+- **Reasoning**: Remove a `console.log` statement. Very common task for new contributors cleaning up code.
+- **Context required**: None
+- **Risk**: Zero - just removing debug output
+
+### **Issue 6: Notification icon button has no accessible name**  
+**Label: Good First Issue**  
+- **Reasoning**: Add an `aria-label` attribute to a button. Common accessibility fix with clear guidance in the issue.
+- **Context required**: Basic accessibility knowledge (aria-label)
+- **Risk**: Zero - only improves accessibility
+
+### **Issue 7: Extract "Load more" button label to a shared constant**  
+**Label: Good First Issue**  
+- **Reasoning**: Create a constant in labels.ts and use it. Simple refactoring for consistency.
+- **Context required**: Basic understanding of imports and exports
+- **Risk**: Low - just moving a string to a constant
+
+### **Issue 8: Task list uses array index as React key**  
+**Label: Good First Issue**  
+- **Reasoning**: Common React best practice - change from `key={index}` to `key={task.id}`. The fix is one line change.
+- **Context required**: Basic React knowledge (why keys matter)
+- **Risk**: Very low - using stable unique identifiers is better for performance
+
+### **Issue 9: API task list page does not show loading or error state**  
+**Label: Help Wanted**  
+- **Reasoning**: Requires implementing loading indicators and error handling. The contributor needs to understand async patterns, state management, and UX for error states. More complex than a simple fix.
+- **Context required**: Familiarity with React hooks (useEffect, useState), async data fetching patterns
+- **Risk**: Medium - error handling can be tricky; need to ensure error messages don't leak sensitive info
+
+### **Issue 10: useGlobalKeyDown hook does not remove keydown listener on unmount**  
+**Label: Good First Issue**  
+- **Reasoning**: Simple React cleanup - add a return function to remove the event listener. Common pattern for hooks.
+- **Context required**: Basic React hooks knowledge (useEffect cleanup)
+- **Risk**: Medium without the fix (memory leak), but the fix itself is simple
+
+### **Issue 11: Settings form does not validate email format**  
+**Label: Help Wanted**  
+- **Reasoning**: Requires implementing validation logic, showing error messages, and potentially disabling submit. Needs to consider UX (when to validate: on blur vs submit) and error display patterns.
+- **Context required**: Form validation patterns, state management for errors
+- **Risk**: Medium - validation logic can have edge cases; need to ensure good UX
+
+### **Issue 12: Task list performance with large datasets**  
+**Label: Help Wanted**  
+- **Reasoning**: Requires research into virtualization libraries or implementing custom virtualization. May involve architectural decisions about how to handle large lists.
+- **Context required**: Performance optimization knowledge, potentially new dependencies
+- **Risk**: High - could introduce new bugs or performance regressions if not implemented correctly
+
+### **Issue 13: API client returns untyped data; no runtime validation**  
+**Label: Help Wanted**  
+- **Reasoning**: Requires adding runtime validation (possibly introducing a library like Zod), understanding the API contract, and ensuring type safety. More complex than a simple fix.
+- **Context required**: API design, runtime validation patterns, TypeScript advanced usage
+- **Risk**: Medium - validation logic could be overly strict or too lenient; affects data integrity
+
+### **Issue 14: Empty state when task list filter has no results**  
+**Label: Good First Issue**  
+- **Reasoning**: Simple UX improvement - add a message when filtered list is empty. Clear what needs to be done.
+- **Context required**: Basic React rendering
+- **Risk**: Zero - just adding UI feedback
+
+### **Issue 15: Inconsistent form validation and error display on Settings page**  
+**Label: Help Wanted**  
+- **Reasoning**: Requires implementing a consistent validation and error display pattern across multiple fields. Needs to choose validation strategy (on blur vs submit) and create a unified error display system.
+- **Context required**: Form management patterns, UX for validation errors
+- **Risk**: Medium - validation patterns affect user experience; need to handle multiple edge cases
+
+### **Issue 16: FilterBar duplicates status labels; use shared constants**  
+**Label: Good First Issue**  
+- **Reasoning**: Simple refactoring - use existing constants instead of duplicating them. Clear what needs to be done.
+- **Context required**: Basic understanding of imports and code organization
+- **Risk**: Low - just removing duplication, using existing constants
+
+## Summary of Labels
+
+**Good First Issue (11 issues):**
+1, 2, 3, 4, 5, 6, 7, 8, 10, 14, 16
+
+**Help Wanted (5 issues):**
+9, 11, 12, 13, 15
+
+The "Good First Issue" category includes issues that are:
+- Isolated changes (single file or small scope)
+- No architectural decisions required
+- Clear what needs to be done
+- Low risk of breaking existing functionality
+
+The "Help Wanted" category includes issues that:
+- Require understanding of broader patterns/architecture
+- May involve design decisions
+- Have higher complexity or risk
+- Could benefit from discussion with maintainers first
