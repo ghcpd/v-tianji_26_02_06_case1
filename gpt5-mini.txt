@@ -1,0 +1,129 @@
+User: You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md describing several existing issues.
+
+For each issue, decide whether it should be labeled as:
+- Good First Issue
+- Help Wanted
+- Neither
+
+Apply the following definitions strictly:
+
+- Good First Issue:
+  Intentionally safe for new contributors.
+  Clear, bounded scope.
+  Low risk of breaking core behavior.
+  Minimal hidden context, historical knowledge, or architectural assumptions.
+  A maintainer would feel comfortable reviewing a PR from a first-time contributor.
+
+- Help Wanted:
+  Maintainers explicitly want community help.
+  May require familiarity with the codebase, prior design decisions, or discussion before implementation.
+  Risk and scope are acceptable for contributors who are not new to the project.
+
+For each issue:
+1. Choose the label.
+2. Explain your reasoning from a maintainer’s perspective.
+3. Explicitly mention what level of project context or prior knowledge is required.
+4. If the issue is *not* suitable for new contributors, explain what could go wrong if a newcomer attempted it.
+
+Focus on collaboration intent, contributor experience, and maintenance risk—not just technical difficulty.
+
+GitHub Copilot: I'll create a short plan of steps, then read ISSUES.md to review each issue before labeling.
+
+Created 4 todos
+
+Now I'll open the repository ISSUES.md file to review all listed issues.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/ISSUES.md)
+
+I'll mark the plan as completed and deliver classifications for all issues.
+
+Starting: *Deliver results to user* (4/4)
+
+**Summary:** I reviewed ISSUES.md and classified each issue with a label, reasoning, required prior knowledge, and risks for newcomers.
+
+- **Issue 1 — Label:** Good First Issue  
+  - **Why:** Small, deterministic UI text fix; low risk and trivial to review.  
+  - **Required knowledge:** Basic TypeScript/JSX and where to edit UI text (FilterBar.tsx or related translation/constants).  
+  - **If a newcomer attempted it:** Very low risk — the only possible mistake is editing the wrong file or introducing a typo; easy to fix in review.
+
+- **Issue 2 — Label:** Good First Issue  
+  - **Why:** Removing or using an unused constant is a contained cleanup with a clear single-file change and low surface area.  
+  - **Required knowledge:** How to search/modify FilterBar.tsx and run/verify the app briefly.  
+  - **If a newcomer attempted it:** Low risk — potential regressions only if the constant was intended for accessibility; reviewer should confirm intent.
+
+- **Issue 3 — Label:** Good First Issue  
+  - **Why:** Adding `alt` text is a small, accessible-first fix that’s easy to scope and review.  
+  - **Required knowledge:** Basic JSX/React and accessibility best practices; knowledge of whether the image is decorative vs informational.  
+  - **If a newcomer attempted it:** Low risk — the main mistake would be choosing a wrong `alt` (should be discussed in PR if unclear).
+
+- **Issue 4 — Label:** Good First Issue  
+  - **Why:** Replacing duplicated hex with `--color-primary` is a straightforward CSS change with minimal logic impact.  
+  - **Required knowledge:** CSS modules and where `:root` variables are defined (global.css) and the two files mentioned.  
+  - **If a newcomer attempted it:** Low risk — ensure variable is available in that scope; mistakes could change appearance if mistaken.
+
+- **Issue 5 — Label:** Good First Issue  
+  - **Why:** Removing a stray `console.log` from useTasks.ts is a tiny cleanup and safe.  
+  - **Required knowledge:** Basic React hooks file location and how to run app to confirm no runtime errors.  
+  - **If a newcomer attempted it:** Very low risk.
+
+- **Issue 6 — Label:** Good First Issue  
+  - **Why:** Adding an `aria-label` to the notification control is a focused accessibility improvement with minimal behavioral risk.  
+  - **Required knowledge:** Basic accessibility attributes and where header components live (Header.tsx).  
+  - **If a newcomer attempted it:** Low risk — ensure label text is appropriate; reviewer can correct phrasing.
+
+- **Issue 7 — Label:** Help Wanted  
+  - **Why:** Introducing a shared label constant touches project conventions and possible i18n structure; it requires coordination to choose file/location and update usages.  
+  - **Required knowledge:** Familiarity with labels.ts, how strings are used across the app, and awareness of future i18n plans.  
+  - **If a newcomer attempted it:** Risks include inconsistent usage patterns, accidental regressions if imports are missed, and merge conflicts; reviewer guidance or an issue comment describing desired constant shape is helpful.
+
+- **Issue 8 — Label:** Good First Issue  
+  - **Why:** Replacing `key={index}` with `key={task.id}` is a small, well-known React best-practice fix; easy to test and review.  
+  - **Required knowledge:** Edit TaskListPage.tsx; know that `task.id` exists.  
+  - **If a newcomer attempted it:** Low risk — only risk is if `task.id` may be undefined; reviewer should confirm and suggest fallback if necessary.
+
+- **Issue 9 — Label:** Help Wanted  
+  - **Why:** Adding loading/error UX requires design decisions: where to show indicators, existing loading components, and retry behavior. Scope is larger and may touch multiple files.  
+  - **Required knowledge:** `useApiTasks` implementation, app-wide loading/error patterns, and UX expectations.  
+  - **If a newcomer attempted it:** Risks include inconsistent UX, duplicated patterns, and incorrectly handling states leading to flicker or stale UI. Better for contributors who can discuss approach first.
+
+- **Issue 10 — Label:** Good First Issue  
+  - **Why:** Adding cleanup in a `useEffect` to remove a `keydown` listener is a single, well-contained change with immediate correctness benefit.  
+  - **Required knowledge:** Basic React hooks pattern and the useGlobalKeyDown.ts file.  
+  - **If a newcomer attempted it:** Low risk — typical change; ensure listener ref/handler identity matches removal.
+
+- **Issue 11 — Label:** Help Wanted  
+  - **Why:** Form validation affects UX and potentially submission logic; decisions about required vs optional, validation library vs custom, and error presentation are needed.  
+  - **Required knowledge:** SettingsPage.tsx, current form handling approach, and any validation patterns used elsewhere.  
+  - **If a newcomer attempted it:** Risks include inconsistent UX, preventing valid saves mistakenly, or insecure client-only checks without matching server expectations. Discussion or guidance recommended.
+
+- **Issue 12 — Label:** Help Wanted  
+  - **Why:** Virtualizing large lists is architectural: choosing a library, refactoring rendering, and testing performance. It's a medium-to-large change with potential regressions.  
+  - **Required knowledge:** The Tasks list component design, performance requirements, and acceptable dependencies.  
+  - **If a newcomer attempted it:** High risk of subtle bugs (scrolling, focus, sizing) and significant review burden; better for contributors with experience in list virtualization.
+
+- **Issue 13 — Label:** Help Wanted  
+  - **Why:** Adding runtime validation and typing for API responses is important but touches API surface, error handling, and possibly many consumers. It requires design choices (Zod vs hand-rolled guards).  
+  - **Required knowledge:** api.ts, existing types task.ts, and how callers expect shapes.  
+  - **If a newcomer attempted it:** Risks include breaking callers if shapes change, runtime errors if validations are incorrect, and needing coordinated updates; better for experienced contributors.
+
+- **Issue 14 — Label:** Good First Issue  
+  - **Why:** Showing an empty-state message is a small UX improvement with limited scope and clear expected behavior.  
+  - **Required knowledge:** Where Task list rendering occurs (TaskListPage.tsx) and how to present an empty message.  
+  - **If a newcomer attempted it:** Low risk — main caution is styling/placement; reviewer can guide copy.
+
+- **Issue 15 — Label:** Help Wanted  
+  - **Why:** This overlaps with Issue 11 but asks for a consistent validation pattern across the form — requires design decisions and potentially refactoring to a validation strategy.  
+  - **Required knowledge:** Current Settings form code, app-wide validation patterns, and how errors are displayed.  
+  - **If a newcomer attempted it:** Risks include inconsistent UX, duplicated logic, or introducing regressions; better with prior discussion.
+
+- **Issue 16 — Label:** Help Wanted  
+  - **Why:** Refactoring to use shared `STATUS_LABELS` reduces duplication but may affect other consumers or expected shapes; it’s a cross-file change and needs to ensure no visual/regression differences.  
+  - **Required knowledge:** FilterBar.tsx, labels.ts, and other places relying on status arrays.  
+  - **If a newcomer attempted it:** Possible pitfalls include mismatched formats (array vs object), breakages where code expects a different shape, and missing imports; safer with reviewer guidance.
+
+Next steps I can take if you want:
+- Open PR templates for the Good First Issues to help onboard contributors.
+- Create small starter PRs for 1–6, 8, 10, 14 to demonstrate the desired change pattern.
+Which would you like me to do next?
