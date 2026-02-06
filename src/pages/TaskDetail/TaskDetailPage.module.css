@@ -1,0 +1,47 @@
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.back {
+  margin-bottom: 1rem;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.desc {
+  margin: 0 0 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.meta dt {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.meta dd {
+  margin: 0;
+}
+
+.loading,
+.empty {
+  text-align: center;
+  padding: 2rem;
+  color: var(--color-text-muted);
+}
+
+.empty .button {
+  margin-top: 1rem;
+}
