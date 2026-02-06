@@ -1,0 +1,390 @@
+User: You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md describing several existing issues.
+
+For each issue, decide whether it should be labeled as:
+- Good First Issue
+- Help Wanted
+- Neither
+
+Apply the following definitions strictly:
+
+- Good First Issue:
+  Intentionally safe for new contributors.
+  Clear, bounded scope.
+  Low risk of breaking core behavior.
+  Minimal hidden context, historical knowledge, or architectural assumptions.
+  A maintainer would feel comfortable reviewing a PR from a first-time contributor.
+
+- Help Wanted:
+  Maintainers explicitly want community help.
+  May require familiarity with the codebase, prior design decisions, or discussion before implementation.
+  Risk and scope are acceptable for contributors who are not new to the project.
+
+For each issue:
+1. Choose the label.
+2. Explain your reasoning from a maintainer’s perspective.
+3. Explicitly mention what level of project context or prior knowledge is required.
+4. If the issue is *not* suitable for new contributors, explain what could go wrong if a newcomer attempted it.
+
+Focus on collaboration intent, contributor experience, and maintenance risk—not just technical difficulty.
+
+GitHub Copilot: I'll review the issues in the repository and provide labeling recommendations. Let me start by reading the ISSUES.md file. 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/ISSUES.md)
+
+Now let me check a few key files to better understand the codebase context for more accurate assessment:    
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/src/components/FilterBar/FilterBar.tsx#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/src/constants/labels.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/src/hooks/useGlobalKeyDown.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/src/pages/Tasks/TaskListPage.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/src/pages/Tasks/ApiTaskListPage.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/src/pages/Settings/SettingsPage.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/src/hooks/useApiTasks.ts)
+
+Based on my review of the codebase and issues, here's my complete labeling and analysis for each issue:
+
+---
+
+## **Issue 1: Status filter typo "Compeleted" → "Completed"**
+
+**Label: ✅ Good First Issue**
+
+**Reasoning:**
+- This is a simple spelling correction in a hardcoded string
+- The fix is trivial: change one character in FilterBar.tsx
+- Zero risk of breaking functionality
+- No hidden context or architectural knowledge required
+- Great confidence this is correct and complete
+
+**Project Context Required:** None
+
+**What could go wrong:** Essentially nothing. It's a straightforward text change.
+
+---
+
+## **Issue 2: Unused constant `FILTER_BAR_ID` in FilterBar**
+
+**Label: ✅ Good First Issue**
+
+**Reasoning:**
+- Clear choice: either use it or remove it
+- If removing: zero risk, straightforward deletion
+- If using: excellent opportunity to learn accessibility patterns (which is educational for new contributors)
+- Bounded scope with minimal architectural implications
+- The constant name and purpose are self-explanatory
+
+**Project Context Required:** Understanding HTML accessibility attributes (`id`, `aria-describedby`) would be helpful if choosing to use it.
+
+**What could go wrong:** A newcomer might add it to the "wrong" element or use it incorrectly (e.g., `aria-describedby="task-filter-bar"` when there's no matching element), but a maintainer can easily guide them during review.
+
+---
+
+## **Issue 3: Dashboard illustration missing `alt` text**
+
+**Label: ✅ Good First Issue**
+
+**Reasoning:**
+- Simple HTML attribute addition
+- Clear accessibility improvement
+- Decisions are straightforward (what should the alt text say?)
+- No interaction with complex state or logic
+- Excellent beginner task that teaches accessibility
+
+**Project Context Required:** None (general web development knowledge)
+
+**What could go wrong:** The alt text might be too verbose or unclear, but this is easily fixable in review. Low risk.
+
+---
+
+## **Issue 4: Duplicated hex color; use CSS variable instead**
+
+**Label: ✅ Good First Issue**
+
+**Reasoning:**
+- Clear scope: find two instances of `#3b82f6` and replace with `--color-primary`
+- Straightforward CSS knowledge required
+- Zero breaking risk
+- Good learning opportunity about CSS variables and DRY principles
+- Easy to verify correctness
+
+**Project Context Required:** CSS custom properties (variables) basics
+
+**What could go wrong:** A newcomer might miss one instance or accidentally change the wrong color, but grep/search tools make this low-risk.
+
+---
+
+## **Issue 5: Remove debug `console.log` in useTasks hook**
+
+**Label: ✅ Good First Issue**
+
+**Reasoning:**
+- This is the simplest issue in the list
+- One-line removal
+- Zero risk
+- No context needed
+- Perfect for truly first-time contributors
+
+**Project Context Required:** None
+
+**What could go wrong:** Nothing. They just find and delete the line.
+
+---
+
+## **Issue 6: Add `aria-label` to notification icon button**
+
+**Label: ✅ Good First Issue**
+
+**Reasoning:**
+- Simple HTML attribute addition (similar to Issue 3)
+- Isolated change with clear intent
+- No architectural knowledge required
+- Teaches accessibility best practices
+
+**Project Context Required:** Understanding ARIA labels for accessibility
+
+**What could go wrong:** The `aria-label` text might not match the tone of the app, but easily correctable in review.
+
+---
+
+## **Issue 7: Extract "Load more" string to labels.ts constant**
+
+**Label: ✅ Good First Issue**
+
+**Reasoning:**
+- Clear two-step process: create constant, update reference
+- I can see from TaskListPage.tsx it's on a single line with the Button
+- Learning opportunity about shared constants and internationalization preparation
+- Minimal exploration of codebase needed
+- Low risk: just a string extraction
+
+**Project Context Required:** Basic understanding of the project's constants pattern (already established in labels.ts)
+
+**What could go wrong:** A newcomer might miss edge cases (are there other "Load more" strings elsewhere?), but this is easily identified in code review.
+
+---
+
+## **Issue 8: Task list uses array index as React key**
+
+**Label: ✅ Good First Issue**
+
+**Reasoning:**
+- The fix itself is trivial: change `key={index}` to `key={task.id}`
+- I can see tasks have `.id` fields available
+- Perfect for teaching why stable keys matter in React
+- Bounded, clear change
+- Low breaking risk since this is likely a small list in current usage
+
+**Project Context Required:** Understanding React keys and why indices are problematic (but this is a learned lesson)
+
+**What could go wrong:** If the newcomer doesn't understand *why* this matters, they might not appreciate the importance. However, the fix is explicit and correct, and a maintainer can educate during review. No runtime breakage risk on current small lists.
+
+---
+
+## **Issue 9: API task list missing loading/error states**
+
+**Label: ⚠️ Help Wanted**
+
+**Reasoning:**
+- Moderate complexity requiring design decisions
+- The `useApiTasks` hook already provides `loading` and `error` states, but `ApiTaskListPage` doesn't use them
+- Requires deciding: where should loading spinner appear? How should error be displayed? Should there be a retry button?
+- May require adding CSS or UI components for error/loading states
+- Needs understanding of the app's loading/error patterns and UX conventions
+
+**Project Context Required:** 
+- Familiarity with the codebase's error handling patterns
+- Understanding of the existing `useApiTasks` hook behavior
+- Knowledge of the app's design system for loading/error states
+
+**What could go wrong:** 
+- A newcomer might add a loading state in the wrong place (blocking vs non-blocking)
+- Error UX could be inconsistent with other pages
+- They might not add a retry mechanism when one is needed
+- They could introduce accessibility issues with loading states
+
+---
+
+## **Issue 10: `useGlobalKeyDown` lacks cleanup function**
+
+**Label: ✅ Good First Issue**
+
+**Reasoning:**
+- Clear, educational issue about React hook cleanup
+- The fix is straightforward: add `return () => { window.removeEventListener(...) }`
+- Excellent learning opportunity about memory leaks and `useEffect` dependency
+- Low risk: cleanup is always safe to add
+- The bug is real but only manifests in specific mount/unmount patterns
+
+**Project Context Required:** Understanding React's `useEffect` cleanup pattern
+
+**What could go wrong:** A newcomer might write the cleanup incorrectly (e.g., wrong listener name), but this is easily tested and reviewable.
+
+---
+
+## **Issue 11: Settings form missing email validation**
+
+**Label: ⚠️ Help Wanted**
+
+**Reasoning:**
+- Requires decisions: validate on blur? On submit? Both?
+- What constitutes a valid email (simple format check vs RFC compliant)?
+- How to display error messages (inline? Below field? Tooltip?)?
+- Should submit be disabled while invalid?
+- Needs understanding of the app's form validation patterns
+
+**Project Context Required:** 
+- Familiarity with form handling patterns already in the app
+- Knowledge of validation libraries (or decision on rolling custom)
+- Understanding existing error display conventions
+
+**What could go wrong:** 
+- Validation logic might be too strict or too lenient
+- Error messages might not match the app's tone/style
+- Validation timing might conflict with UX expectations (validating on every change vs on blur)
+- May break existing form behavior if not careful with dependencies
+
+---
+
+## **Issue 12: Task list performance with large datasets**
+
+**Label: ⚠️ Help Wanted (or Neither if very specialized)**
+
+**Reasoning:**
+- High complexity: requires architectural decision
+- Virtualization is a non-trivial approach (may require new library like `react-window` or `react-virtualized`)
+- Alternative approaches (pagination, infinite scroll) have different tradeoffs
+- Requires profiling to justify changes
+- May affect multiple components
+
+**Project Context Required:** 
+- Deep understanding of the codebase's data loading strategy
+- Familiarity with performance profiling tools
+- Knowledge of virtualization libraries (if chosen)
+- Understanding of the app's current pagination model
+
+**What could go wrong:** 
+- Adding virtualization could break accessibility (screen reader behavior changes)
+- May introduce memory leaks if cleanup isn't careful
+- Could break existing scroll position preservation
+- Library dependency adds surface area for bugs
+- Performance improvement might not be noticeable enough to justify complexity
+
+---
+
+## **Issue 13: API client returns untyped data; needs runtime validation**
+
+**Label: ⚠️ Help Wanted**
+
+**Reasoning:**
+- Design decision needed: which validation library (Zod, io-ts, just type guards)?
+- Requires understanding the actual API contract
+- Changes to `api.ts` may have downstream effects on multiple consumers (`useApiTasks`, `useTaskDetail`, etc.)
+- Requires careful testing to ensure edge cases are handled
+
+**Project Context Required:** 
+- Familiarity with the API contract and data shapes
+- Knowledge of validation library options and tradeoffs
+- Understanding all places where API data is consumed
+- TypeScript type system expertise
+
+**What could go wrong:** 
+- Over-validation could hide legitimate data and break functionality
+- Choosing wrong library could add unnecessary dependencies
+- Changes might break existing error handling patterns
+- May require updates in multiple consuming components
+
+---
+
+## **Issue 14: Empty state when filtered task list has no results**
+
+**Label: ✅ Good First Issue**
+
+**Reasoning:**
+- Clear scope: add an empty state message to the task list
+- I can see in TaskListPage.tsx where to add this (after the list renders)
+- Straightforward conditional rendering: show message when `filtered.length === 0`
+- Low risk: additive change only
+- Great UX improvement for beginners to learn about empty states
+
+**Project Context Required:** Understanding the filtered/paginated task data flow in `TaskListPage`
+
+**What could go wrong:** 
+- Newcomer might not consider all edge cases (what if filtering is in progress?)
+- Message might not be accessible or visible enough
+- But these are minor and easily addressable in review
+
+---
+
+## **Issue 15: Inconsistent form validation and error display on Settings page**
+
+**Label: ⚠️ Help Wanted**
+
+**Reasoning:**
+- This is a broader issue that spans Issue 11
+- Requires establishing a validation pattern for the entire app (not just Settings)
+- Decision: should this be library-based (React Hook Form) or hooks-based?
+- Affects UX across all forms, so changes need consistency
+- Needs input on when validation occurs (on change, blur, submit?)
+
+**Project Context Required:** 
+- Vision for the app's form handling strategy
+- Consistency with any existing patterns in other forms
+- Understanding of form validation libraries and their tradeoffs
+- Decision on error display location/styling
+
+**What could go wrong:** 
+- Different approach than other forms could create maintenance burden
+- Over-validating could frustrate users
+- Validation order (required first, then format) matters for UX
+- May break existing form submission behavior
+
+---
+
+## **Issue 16: FilterBar duplicates status labels; use shared constants**
+
+**Label: ✅ Good First Issue**
+
+**Reasoning:**
+- Clear refactoring: replace `STATUS_OPTIONS` with one derived from `STATUS_LABELS`
+- I can see the duplicate already exists: `STATUS_LABELS` in constants matches the values in `FilterBar` (except for the typo in Issue 1)
+- Once Issue 1 is fixed, this becomes a straightforward refactor
+- Great learning opportunity about avoiding duplication and using shared sources of truth
+- Low risk: just reusing existing constants
+
+**Project Context Required:** Understanding the shared constants pattern and how `FilterBar` builds its options
+
+**What could go wrong:** 
+- A newcomer might not realize that `STATUS_LABELS` is the single source of truth
+- They might refactor it incorrectly (building options wrong)
+- But the intent is clear and easily reviewable
+
+---
+
+## Summary Table
+
+| Issue | Label | Difficulty | Recommendation |
+|-------|-------|------------|-----------------|
+| 1. Typo "Compeleted" | ✅ Good First Issue | Trivial | Ideal starter |
+| 2. Unused constant | ✅ Good First Issue | Easy | Educational |
+| 3. Missing alt text | ✅ Good First Issue | Easy | Accessibility learning |
+| 4. Duplicated color | ✅ Good First Issue | Easy | CSS learning |
+| 5. Debug console.log | ✅ Good First Issue | Trivial | Simplest issue |
+| 6. Missing aria-label | ✅ Good First Issue | Easy | Accessibility learning |
+| 7. Extract "Load more" | ✅ Good First Issue | Easy | Constants pattern |
+| 8. Array index key | ✅ Good First Issue | Easy | React best practices |
+| 9. API loading/error states | ⚠️ Help Wanted | Moderate | Design discussion needed |
+| 10. Cleanup function missing | ✅ Good First Issue | Easy | React hook learning |
+| 11. Email validation | ⚠️ Help Wanted | Moderate | UX pattern decision |
+| 12. Large dataset performance | ⚠️ Help Wanted | High | Architectural decision |
+| 13. Untyped API data | ⚠️ Help Wanted | Moderate | Design discussion needed |
+| 14. Empty state | ✅ Good First Issue | Easy | UX pattern |
+| 15. Form validation inconsistency | ⚠️ Help Wanted | Moderate | App-wide pattern |
+| 16. Duplicate status labels | ✅ Good First Issue | Easy | Refactoring practice |
