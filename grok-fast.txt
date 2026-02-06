@@ -1,0 +1,170 @@
+User: You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md describing several existing issues.
+
+For each issue, decide whether it should be labeled as:
+- Good First Issue
+- Help Wanted
+- Neither
+
+Apply the following definitions strictly:
+
+- Good First Issue:
+  Intentionally safe for new contributors.
+  Clear, bounded scope.
+  Low risk of breaking core behavior.
+  Minimal hidden context, historical knowledge, or architectural assumptions.
+  A maintainer would feel comfortable reviewing a PR from a first-time contributor.
+
+- Help Wanted:
+  Maintainers explicitly want community help.
+  May require familiarity with the codebase, prior design decisions, or discussion before implementation.
+  Risk and scope are acceptable for contributors who are not new to the project.
+
+For each issue:
+1. Choose the label.
+2. Explain your reasoning from a maintainer’s perspective.
+3. Explicitly mention what level of project context or prior knowledge is required.
+4. If the issue is *not* suitable for new contributors, explain what could go wrong if a newcomer attempted it.
+
+Focus on collaboration intent, contributor experience, and maintenance risk—not just technical difficulty.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/ISSUES.md#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_06_case1/ISSUES.md#101-101), lines 101 to 154
+
+## Issue 1: Status filter option shows "Compeleted" instead of "Completed"
+
+**Label:** Good First Issue
+
+**Reasoning:** This is a straightforward typo correction in a UI string with no functional impact, making it ideal for new contributors. The scope is extremely bounded—just changing one word—and there's minimal risk of breaking anything. A maintainer would be comfortable reviewing this as it requires no deep project knowledge.
+
+**Project context required:** None; just basic familiarity with the codebase structure to locate the filter bar component.
+
+## Issue 2: Unused constant in FilterBar component
+
+**Label:** Good First Issue
+
+**Reasoning:** Removing or properly using an unused constant is a low-risk cleanup task that doesn't affect core behavior. It's self-contained within one file and doesn't require understanding broader architecture.
+
+**Project context required:** Basic knowledge of React components and CSS modules to verify if the constant should be used for accessibility.
+
+## Issue 3: Dashboard illustration image has no alt text
+
+**Label:** Good First Issue
+
+**Reasoning:** Adding an alt attribute is a standard accessibility improvement with clear guidelines. It's a small, isolated change that improves user experience without any risk to functionality.
+
+**Project context required:** Basic HTML knowledge; no need to understand the app's data flow or state management.
+
+## Issue 4: Primary blue color duplicated in multiple stylesheets
+
+**Label:** Good First Issue
+
+**Reasoning:** Replacing hardcoded colors with existing CSS variables is a best practice refactoring that's safe and encourages consistency. The change is mechanical and doesn't alter behavior.
+
+**Project context required:** Understanding of CSS variables and module structure, but this is fundamental and well-documented.
+
+## Issue 5: Debug logging left in useTasks hook
+
+**Label:** Good First Issue
+
+**Reasoning:** Removing a console.log statement is a trivial cleanup that eliminates noise without affecting logic. It's the kind of polish task that's perfect for onboarding contributors.
+
+**Project context required:** None; just locating the file and removing a line.
+
+## Issue 6: Notification icon button has no accessible name
+
+**Label:** Good First Issue
+
+**Reasoning:** Adding an aria-label is a standard accessibility fix with clear WCAG guidelines. It's a small, safe change that improves inclusivity.
+
+**Project context required:** Basic accessibility knowledge; no deep app context needed.
+
+## Issue 7: Extract "Load more" button label to a shared constant
+
+**Label:** Good First Issue
+
+**Reasoning:** Moving a hardcoded string to a constants file promotes maintainability and i18n readiness. This is a common pattern that's easy to implement and review.
+
+**Project context required:** Familiarity with the constants directory structure, but the pattern is obvious.
+
+## Issue 8: Task list uses array index as React key
+
+**Label:** Good First Issue
+
+**Reasoning:** Switching to stable keys like task.id is a React best practice that prevents subtle bugs. The change is localized and low-risk.
+
+**Project context required:** Basic React knowledge about keys; understanding that task.id exists from the type definitions.
+
+## Issue 9: API task list page does not show loading or error state
+
+**Label:** Help Wanted
+
+**Reasoning:** While the scope is defined (add loading/error UI), implementing this requires understanding how the API hook works, what loading/error states are available, and how to integrate them into the component. A maintainer would want to ensure the implementation matches existing patterns and doesn't introduce race conditions or inconsistent UX.
+
+**Project context required:** Familiarity with the useApiTasks hook and how other pages handle async states. Prior knowledge of the API integration is beneficial.
+
+**What could go wrong if a newcomer attempted it:** Without understanding the hook's internals, a contributor might implement loading/error states that don't properly sync with the API calls, leading to incorrect UI states or performance issues. It could also introduce inconsistencies with how other parts of the app handle async operations.
+
+## Issue 10: useGlobalKeyDown hook does not remove keydown listener on unmount
+
+**Label:** Good First Issue
+
+**Reasoning:** Adding a cleanup function to useEffect is a standard React pattern that's essential for preventing memory leaks. It's a small, focused fix with clear best practices.
+
+**Project context required:** Basic React hooks knowledge; no project-specific context needed beyond locating the file.
+
+## Issue 11: Settings form does not validate email format
+
+**Label:** Good First Issue
+
+**Reasoning:** Adding email validation to an existing form is a common task with clear requirements. The scope is bounded to one page, and it's a safe enhancement.
+
+**Project context required:** Basic form validation patterns; understanding the existing Settings form structure.
+
+## Issue 12: Task list performance with large datasets
+
+**Label:** Help Wanted
+
+**Reasoning:** Implementing virtualization or performance optimizations involves architectural decisions, potentially adding dependencies, and understanding the app's data patterns. This is a significant change that could impact core functionality.
+
+**Project context required:** Deep understanding of the task list rendering, data flow, and performance characteristics. Knowledge of virtualization libraries and their integration.
+
+**What could go wrong if a newcomer attempted it:** Without familiarity with the codebase's performance bottlenecks and data handling, a contributor might implement an ineffective solution, add unnecessary complexity, or break existing functionality like filtering/pagination.
+
+## Issue 13: API client returns untyped data; no runtime validation
+
+**Label:** Help Wanted
+
+**Reasoning:** Adding runtime validation and typing to API functions requires understanding the data contracts, potentially introducing new dependencies (like Zod), and ensuring compatibility with existing usage. This touches the app's data layer.
+
+**Project context required:** Knowledge of the API structure, TypeScript types, and how data flows through the app. Understanding of validation libraries.
+
+**What could go wrong if a newcomer attempted it:** Incorrect validation could break data parsing, leading to runtime errors or silent failures. It might also introduce performance overhead or inconsistencies with how other API functions are handled.
+
+## Issue 14: Empty state when task list filter has no results
+
+**Label:** Good First Issue
+
+**Reasoning:** Adding an empty state message is a straightforward UX improvement with clear requirements. It's isolated to the filter logic and doesn't affect core behavior.
+
+**Project context required:** Basic understanding of conditional rendering in React; familiarity with the filter bar component.
+
+## Issue 15: Inconsistent form validation and error display on Settings page
+
+**Label:** Help Wanted
+
+**Reasoning:** Establishing a consistent validation pattern across the form requires design decisions about UX, error handling, and potentially refactoring existing validation logic. This could involve multiple fields and interaction patterns.
+
+**Project context required:** Understanding of the current form implementation, validation needs, and how errors should be displayed consistently.
+
+**What could go wrong if a newcomer attempted it:** Inconsistent implementation could lead to poor UX, accessibility issues, or conflicts with existing form behavior. It might require coordination with other form-related issues.
+
+## Issue 16: FilterBar duplicates status labels; use shared constants
+
+**Label:** Good First Issue
+
+**Reasoning:** Refactoring to use shared constants is a maintainability improvement that's mechanical and safe. It eliminates duplication without changing behavior.
+
+**Project context required:** Basic understanding of the constants file and how FilterBar builds its options.
